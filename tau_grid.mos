@@ -1,0 +1,9 @@
+cd("/work"); getErrorString();
+loadModel(Modelica); getErrorString();
+loadFile("FullStackPortLossy.mo"); getErrorString();
+
+simulate(FullStackPortLossy, stopTime=0.30, numberOfIntervals=60000);
+print("t,y\n");
+for i in 0:300 loop
+	print(String(0.15 + i*5e-4) + "," + String(val(pAvg.y, 0.15 + i*5e-4)) + "\n");
+end for;

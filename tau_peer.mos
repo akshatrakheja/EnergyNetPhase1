@@ -1,0 +1,9 @@
+cd("/work"); getErrorString();
+loadModel(Modelica); getErrorString();
+loadFile("DabClosedLoopLossy.mo"); getErrorString();
+
+simulate(DabClosedLoopLossy, stopTime=0.13, numberOfIntervals=50000);
+print("t,y\n");
+for i in 0:200 loop
+	print(String(0.10 + i*1e-5) + "," + String(val(pAvg.y, 0.10 + i*1e-5)) + "\n");
+end for;

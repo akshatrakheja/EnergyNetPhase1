@@ -1,0 +1,5 @@
+cd("/work"); getErrorString();
+loadModel(Modelica); getErrorString();
+loadFile("BuckBoostSyncLossy.mo"); getErrorString();
+simulate(BuckBoostSyncLossy, stopTime=0.05, numberOfIntervals=20000); getErrorString();
+print("P_standby_battery = " + String(val(pInAvg.y, 0.05)) + " W\n");

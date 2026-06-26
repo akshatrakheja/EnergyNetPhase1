@@ -1,0 +1,9 @@
+cd("/work"); getErrorString();
+loadModel(Modelica); getErrorString();
+loadFile("FullStackPortLossy.mo"); getErrorString();
+simulate(FullStackPortLossy, stopTime=0.30, numberOfIntervals=60000); getErrorString();
+total := 0.0;
+for i in 0:40 loop
+  total := total + val(pBpAvg.y, 0.26 + i*1e-3);
+end for;
+print("P_standby_grid = " + String(total/41.0) + " W\n");

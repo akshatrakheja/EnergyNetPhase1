@@ -1,0 +1,5 @@
+cd("/work"); getErrorString();
+loadModel(Modelica); getErrorString();
+loadFile("LlcClosedLoopLossy.mo"); getErrorString();
+simulate(LlcClosedLoopLossy, stopTime=0.42, numberOfIntervals=84000); getErrorString();
+print("P_standby_solar = " + String(val(pInAvg.y, 0.42)) + " W\n");

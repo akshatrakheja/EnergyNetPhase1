@@ -1,0 +1,11 @@
+cd("/work"); getErrorString();
+loadModel(Modelica); getErrorString();
+loadFile("BuckBoostSyncLossy.mo"); getErrorString();
+
+print("P_set,P_out,eta\n");
+for P in 250:250:5000 loop
+  simulate(BuckBoostSyncLossy, stopTime=0.05, numberOfIntervals=5000,
+           simflags="-override=Iref.k="+String(P/200.0));
+  print(String(P) + "," + String(val(pOutAvg.y,0.045)) + "," + String(val(eta.y,0.045)) + "\n");
+  getErrorString();
+end for;

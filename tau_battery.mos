@@ -1,0 +1,9 @@
+cd("/work"); getErrorString();
+loadModel(Modelica); getErrorString();
+loadFile("BuckBoostSyncLossy.mo"); getErrorString();
+
+simulate(BuckBoostSyncLossy, stopTime=0.05, numberOfIntervals=50000);
+print("t,y\n");
+for i in 0:200 loop
+	print(String(0.03 + i*1e-5) + "," + String(val(iFilt.y, 0.03 + i*1e-5)) + "\n");
+end for;

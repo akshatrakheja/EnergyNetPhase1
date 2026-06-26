@@ -1,0 +1,5 @@
+cd("/work"); getErrorString();
+loadModel(Modelica); getErrorString();
+loadFile("DabClosedLoopLossy.mo"); getErrorString();
+	simulate(DabClosedLoopLossy, stopTime=0.13, numberOfIntervals=20000); getErrorString();
+print("P_standby_peer = " + String(val(pPriAvg.y, 0.13)) + " W\n");

@@ -1,0 +1,12 @@
+// eta_sweep_peer.mos
+cd("/work"); getErrorString();
+loadModel(Modelica); getErrorString();
+loadFile("DabClosedLoopLossy.mo"); getErrorString();
+
+print("P_set,eta,P_out\n");
+for P in 250:250:5000 loop
+  simulate(DabClosedLoopLossy, stopTime=0.25, numberOfIntervals=5000,
+           simflags="-override=Pref_val="+String(P));
+  print(String(P) + "," + String(val(eta.y,0.24)) + "," + String(val(pAvg.y,0.24)) + "\n");
+  getErrorString();
+end for;
